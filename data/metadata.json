@@ -1,0 +1,10 @@
+{
+  "fecha_generacion": "2026-12-02 17:40:42",
+  "archivo_origen": "Base_Maestra_Ley_32416_FINAL.xlsx",
+  "intervenciones": 827,
+  "puentes": 888,
+  "georreferenciadas": 827,
+  "sin_coordenadas": 0,
+  "intervenciones_con_deficit": 676,
+  "deficit_total": 888085368.54
+}
