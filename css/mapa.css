@@ -1698,3 +1698,6 @@
   transition: opacity .15s linear !important;
   will-change: opacity;
 }
+
+/* V8: tipografía institucional de etiquetas y controles del mapa. */
+.leaflet-container, .leaflet-popup-content, .leaflet-tooltip { font-family: var(--font-ui); }

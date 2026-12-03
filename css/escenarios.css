@@ -3,7 +3,7 @@
   --e-ink:#223b50;--e-muted:#65798b;--e-line:#e0e7ed;--e-bg:#eef2f5;--e-soft:#f6f8fa;--e-soft-2:#fafbfc;
   --e-shadow:0 10px 30px rgba(35,55,75,.07);
 }
-body.escenarios-page{margin:0;background:var(--e-bg);color:var(--e-ink);overflow-x:hidden;font-family:Arial,Helvetica,sans-serif}
+body.escenarios-page{margin:0;background:var(--e-bg);color:var(--e-ink);overflow-x:hidden;font-family:var(--font-ui)}
 .esc-top-accent{height:65px;background:linear-gradient(90deg,#721027,#a01940,#751027);position:absolute;inset:0 0 auto;z-index:0}
 .esc-shell{position:relative;max-width:1720px;width:calc(100% - 26px);margin:14px auto 24px;border-radius:21px;background:#f5f7f9;box-shadow:0 13px 34px rgba(31,43,56,.15);border:1px solid #dde3e9;overflow:hidden}
 .esc-layout{display:grid;grid-template-columns:216px minmax(0,1fr)}

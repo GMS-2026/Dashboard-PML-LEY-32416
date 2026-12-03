@@ -1,6 +1,137 @@
-/* Inicio: bandas de lectura horizontal, estilo institucional. */
-.overview-page .exec-bands{display:grid;gap:11px}.overview-page .band-head{display:flex;align-items:center;gap:9px;margin:0 0 6px}.overview-page .band-head span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #ead7dd;border-radius:7px;color:var(--vino);background:#f4e9ed;font-weight:bold;font-size:11px}.overview-page .band-head h2{font-size:15px}.overview-page .band-grid{display:grid;gap:10px;align-items:stretch}.overview-page .band-01 .band-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr)}.overview-page .band-02 .band-grid,.overview-page .band-03 .band-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.overview-page .band-04 .band-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.overview-page .band-grid>.card{min-width:0}.overview-page .unit-tag{font-size:9px;font-weight:normal;color:var(--muted);margin-left:4px}.overview-page .band-01 .chart-content{padding:10px 12px}.overview-page .band-01 .viz-ring-layout{gap:8px;min-height:125px}.overview-page .band-01 .viz-ring{width:104px;height:104px;flex-basis:104px}.overview-page .band-01 .viz-ring-center b{font-size:20px}.overview-page .band-01 .legend-entry{font-size:10px}.overview-page .cost-hero{padding:13px 15px}.overview-page .cost-hero>small{display:block;color:var(--muted);font-weight:700}.overview-page .cost-hero>strong{display:block;font-size:27px;letter-spacing:-.6px;color:var(--azul);margin-top:3px}.overview-page .cost-hero .track{height:17px;margin:10px 0}.overview-page .split-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}.overview-page .split-values>div{font-size:10px;color:var(--muted)}.overview-page .split-values b{display:block;font-size:21px;color:var(--verde);margin:4px 0}.overview-page .split-values>div:last-child b{color:var(--vino)}.overview-page .route-line{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #e9edf2}.overview-page .route-line:last-child{border-bottom:0}.overview-page .route-name{display:flex;flex-direction:column;gap:4px;color:var(--azul);font-size:12px}.overview-page .dest{font-size:10px;color:#315d7e;font-weight:700}.overview-page .flow-node{gap:5px;padding:7px 9px}.overview-page .flow-top b{font-size:25px}.overview-page .flow-caption{font-size:10px}.overview-page .flow-track{height:10px}.overview-page .sector-row{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #e9edf2}.overview-page .sector-row:last-child{border-bottom:0}.overview-page .sector-name b{display:block;font-size:11px;color:var(--azul)}.overview-page .sector-name small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.overview-page .sector-row .flow-top b{font-size:23px}.overview-page .sector-row .flow-caption{display:none}.overview-page .dual-total{display:flex;gap:22px;border-bottom:1px solid #edf0f4;padding-bottom:8px;margin-bottom:9px}.overview-page .band-03 .viz-bars{gap:9px}.overview-page .band-03 .viz-bar-track,.overview-page .band-04 .viz-bar-track{height:14px}.overview-page .band-04 .mini-total strong{font-size:22px}.overview-page .band-04 .viz-bars{gap:8px}.overview-page .band-04 .viz-bar-label{font-size:11px}.overview-page .band-04 .chart-content{padding:10px 13px}.overview-page .bi-footer{margin-top:10px}
-@media(max-width:1200px){.overview-page .band-01 .band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-page .band-01 .band-grid>article:first-child{grid-column:1/-1}.overview-page .band-02 .band-grid,.overview-page .band-03 .band-grid{grid-template-columns:1.35fr 1fr}.overview-page .route-line{grid-template-columns:70px minmax(0,1fr);gap:5px}.overview-page .sector-row{grid-template-columns:80px minmax(0,1fr)}}@media(max-width:750px){.overview-page .band-grid{grid-template-columns:1fr!important}.overview-page .band-01 .band-grid>article:first-child{grid-column:auto}.overview-page .route-line{grid-template-columns:72px minmax(0,1fr)}.overview-page .flow-top b{font-size:21px}.overview-page .flow-node{padding:5px}.overview-page .sector-row{grid-template-columns:93px minmax(0,1fr)}}
+/* Inicio ejecutivo. La superficie del gráfico tiene prioridad sobre etiquetas y leyendas.
+   Los estilos de Gestión del financiamiento y Detalle financiero no se modifican aquí. */
+.overview-page .exec-bands{display:grid;gap:10px}
+.overview-page .band-head{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.overview-page .band-head span{display:grid;place-items:center;width:23px;height:23px;border:1px solid #ead7dd;border-radius:6px;color:var(--vino);background:#f4e9ed;font-weight:650;font-size:10px}
+.overview-page .band-head h2{font-size:14px;font-weight:650;color:var(--azul)}
+.overview-page .band-grid{display:grid;gap:9px;align-items:stretch}
+.overview-page .band-01 .band-grid{grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr))}
+.overview-page .band-02 .band-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.overview-page .band-03 .band-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.overview-page .band-04 .band-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.overview-page .band-grid>.card{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.overview-page .band-grid .chart-content{flex:1;min-width:0;min-height:0;padding:10px 12px}
+.overview-page .band-01 .card:first-child{border-top:3px solid var(--vino)}
+.overview-page .band-01 .card:not(:first-child){border-top:3px solid var(--azul)}
+.overview-page .unit-tag{font-size:9px;font-weight:400;color:var(--muted);margin-left:4px}
+/* 01. Financial composition: one thick proportional area, with amounts aligned below. */
+.overview-page #cost-chart{display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+.overview-page .cost-total{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.overview-page .cost-total small{font-size:11px;color:var(--muted)}
+.overview-page .cost-total b{font-size:17px;font-weight:650;color:var(--azul);white-space:nowrap}
+.overview-page .cost-plot{position:relative;display:flex;height:100%;min-height:130px;overflow:hidden;border-radius:8px;background:#edf1f4;align-items:stretch;gap:0}
+.overview-page .cost-block{width:var(--share);background:var(--fill);display:grid;place-items:center;color:white;min-width:0;overflow:hidden;transform-origin:left;animation:cost-reveal .8s ease-out both}
+.overview-page .cost-block+ .cost-block{box-shadow:inset 2px 0 #fff}
+.overview-page .cost-block span{font-size:clamp(12px,1.3vw,19px);font-weight:650;white-space:nowrap}
+.overview-page .cost-empty{display:grid;place-items:center;width:100%;font-size:11px;color:var(--muted)}
+.overview-page .cost-key{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.overview-page .cost-key>div{display:grid;gap:3px;min-width:0}
+.overview-page .cost-key span{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10px}
+.overview-page .cost-key i{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.overview-page .cost-key b{font-size:15px;font-weight:650;color:var(--azul);white-space:nowrap}
+@keyframes cost-reveal{from{transform:scaleX(0);opacity:.2}to{transform:scaleX(1);opacity:1}}
+/* Ring plots: vertical, large plot area. Compact legends below instead of a wide text column. */
+body.overview-page .band-01 .viz-ring-layout{display:grid;grid-template-columns:1fr;justify-items:center;align-content:center;gap:5px;min-height:0;height:100%}
+body.overview-page .band-01 .bi-panel .viz-ring{width:166px;height:166px;flex-basis:auto;max-width:100%}
+body.overview-page .viz-ring circle{stroke-width:17}
+body.overview-page .viz-ring .ring-seg:hover{stroke-width:19}
+body.overview-page .band-01 .viz-ring-center b{font-size:21px;letter-spacing:-.5px}
+body.overview-page .viz-ring-center small{font-size:10px}
+body.overview-page .band-01 .viz-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px;align-items:start}
+body.overview-page .band-01 .legend-entry{grid-template-columns:8px minmax(0,1fr);gap:2px 5px;font-size:10px;padding:1px 0;align-items:start}
+body.overview-page .band-01 .legend-entry>span{line-height:1.2}
+body.overview-page .band-01 .legend-entry>span small{display:none!important}
+body.overview-page .band-01 .legend-entry>b{grid-column:2;justify-self:start;font-size:13px;font-weight:650}
+/* 02. Preserve the already approved management charts. */
+.overview-page .band-02 .chart-content{padding:6px 12px}
+.overview-page .route-line{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #e9edf2}
+.overview-page .route-line:last-child,.overview-page .sector-row:last-child{border-bottom:0}
+.overview-page .route-name{display:flex;flex-direction:column;gap:4px;color:var(--azul);font-size:12px}
+.overview-page .dest{font-size:10px;color:#315d7e;font-weight:650}
+.overview-page .flow-node{gap:5px;padding:7px 9px}
+.overview-page .flow-top b{font-size:25px}
+.overview-page .flow-caption{font-size:10px}
+.overview-page .flow-track{height:10px}
+.overview-page .route-line .bi-flow:has(.flow-node:nth-child(3):last-child):after{content:'';flex:1 1 0;min-width:0;margin-left:8px;padding:0 9px;border:1px solid transparent}
+.overview-page .route-line .flow-node{flex:1 1 0;min-width:0}
+.overview-page #sector{display:flex;flex-direction:column;justify-content:space-between}
+.overview-page .sector-row{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #e9edf2}
+.overview-page .sector-name b{display:block;font-size:11px;color:var(--azul)}
+.overview-page .sector-name small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.overview-page .sector-row .flow-top b{font-size:23px}
+.overview-page .sector-row .flow-caption{display:none}
+/* 03. Financial approvals plot occupies the largest area. Nominal counts are a compact strip. */
+.overview-page #sources{display:grid;grid-template-rows:1fr auto;gap:7px}
+.overview-page #source-mix{grid-row:1;min-width:0}
 
-/* Preserve common phase width across the three package sequences. */
-.overview-page .route-line .bi-flow:has(.flow-node:nth-child(3):last-child):after{content:'';flex:1 1 0;min-width:0;margin-left:8px;padding:0 9px;border:1px solid transparent}.overview-page .route-line .flow-node{flex:1 1 0;min-width:0}
+
+
+
+
+
+
+.overview-page .funding-summary{grid-row:2;display:block;margin:0;padding-top:6px;border-top:1px solid #e7ebef}
+.overview-page .source-counts{display:flex;justify-content:space-between;gap:4px;flex-wrap:nowrap}
+.overview-page .source-counts button{flex:1;padding:0 5px 0 7px;gap:2px}
+.overview-page .source-counts b{font-size:16px;font-weight:650}
+.overview-page .source-counts small{font-size:9px;line-height:1.15}
+.overview-page #actions{display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.overview-page #actions .reconcile-line{padding:5px}
+.overview-page #actions .reconcile-line b{font-size:17px}
+.overview-page #actions .proposal-sub{margin:0}
+.overview-page #actions .proposal-sub button b{font-size:16px}
+.overview-page #actions .dotplot{gap:9px;min-height:95px;align-content:space-around}
+.overview-page #actions .dotplot-row{grid-template-columns:35px 1fr 27px}
+.overview-page #actions .dotplot-axis{height:3px;border-radius:2px}
+.overview-page #actions .dotplot-axis i{width:18px;height:18px;border-width:2px}
+/* 04. Independent gauges; canon ranking and stage matrix use their area, not large text. */
+.overview-page .band-04 .chart-content{display:grid;align-content:center;gap:6px}
+body.overview-page #budget-chart .radial-budget{display:grid;grid-template-columns:1fr;justify-items:center;gap:7px}
+body.overview-page #budget-chart .radial-gauge{width:166px;max-width:100%;flex-basis:auto}
+body.overview-page #budget-chart .radial-bg,body.overview-page #budget-chart .radial-arc{stroke-width:9.5}
+body.overview-page #budget-chart .radial-data{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 8px}
+body.overview-page #budget-chart .radial-pim{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:baseline;margin:0 0 3px}
+body.overview-page #budget-chart .radial-pim b{font-size:13px}
+body.overview-page #budget-chart .radial-item{font-size:10px;padding:2px 0}
+.overview-page .canon-total{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.overview-page .canon-total small{font-size:10px;color:var(--muted)}
+.overview-page .canon-total b{font-size:14px;font-weight:650;color:var(--azul)}
+.overview-page .canon-plot .viz-bars{gap:7px}
+body.overview-page .canon-plot .viz-bar{grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;align-items:center}
+body.overview-page .canon-plot .viz-bar-label{font-size:10px;grid-column:1;grid-row:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.overview-page .canon-plot .viz-bar-value{font-size:10px;grid-column:2;grid-row:1}
+body.overview-page .canon-plot .viz-bar-track{grid-row:2;grid-column:1/-1;height:12px;border-radius:3px}
+body.overview-page .canon-plot .viz-bar-fill{border-radius:3px}
+body.overview-page .canon-remainder{font-size:10px;margin:0;padding:5px 7px}
+body.overview-page #stage-chart .waffle-layout{grid-template-columns:1fr;justify-items:center;gap:7px}
+body.overview-page #stage-chart .waffle{width:165px;max-width:100%;margin:0;gap:3px}
+body.overview-page #stage-chart .waffle-key{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 7px}
+body.overview-page #stage-chart .waffle-key button{font-size:10px;padding:2px 0;gap:4px}
+.overview-page .bi-footer{margin-top:6px}
+@media(max-width:1150px){.overview-page .band-01 .band-grid{grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr))}.overview-page .band-02 .band-grid{grid-template-columns:1.4fr 1fr}.overview-page .route-line{grid-template-columns:75px minmax(0,1fr);gap:5px}.overview-page .sector-row{grid-template-columns:85px minmax(0,1fr)}}
+@media(max-width:900px){.overview-page .band-01 .band-grid,.overview-page .band-04 .band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-page .band-01 .band-grid>article:first-child{grid-column:1/-1}.overview-page .band-04 .band-grid>article:last-child{grid-column:1/-1}.overview-page .band-02 .band-grid,.overview-page .band-03 .band-grid{grid-template-columns:1fr}.overview-page .cost-plot{min-height:135px}body.overview-page #stage-chart .waffle-layout{grid-template-columns:auto 1fr}}
+@media(max-width:550px){.overview-page .band-grid{grid-template-columns:1fr!important}.overview-page .band-grid>article{grid-column:auto!important}.overview-page .flow-top b{font-size:21px}.overview-page .flow-node{padding:5px}.overview-page .sector-row{grid-template-columns:93px minmax(0,1fr)}body.overview-page #stage-chart .waffle-layout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.overview-page .cost-block{animation:none}}
+
+/* V8 · Resultados en verde; monitoreo con una familia cromática diferenciada. */
+.overview-page .band-03 .card:first-child{border-top:3px solid #0c8a60}
+.overview-page .band-03 .card:last-child{border-top:3px solid #153f5b}
+.overview-page .band-04 .card{border-top:3px solid #315f78}
+.overview-page #source-mix{display:grid;grid-template-rows:auto 1fr;gap:5px;min-height:175px}
+.overview-page .approval-total{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#147359}
+.overview-page .approval-total b{font-size:21px;font-weight:720;line-height:1.1}.overview-page .approval-total small{font-size:10px;color:#526c62}
+.overview-page .approval-columns{display:flex;align-items:stretch;gap:10px;min-height:138px;padding:4px 6px 0}
+.overview-page .approval-col{flex:1;min-width:0;display:grid;grid-template-rows:minmax(84px,1fr) auto auto;gap:3px;background:none;border:0;color:#147359;text-align:center;padding:0;cursor:pointer}
+.overview-page .approval-track{display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #dce7e1;min-height:84px;background:repeating-linear-gradient(to top,transparent 0%,transparent calc(25% - 1px),#edf3f0 calc(25% - 1px),#edf3f0 25%)}
+.overview-page .approval-track i{display:block;height:var(--approval-height);width:78%;max-width:120px;background:var(--approval-color);border-radius:5px 5px 0 0;transform-origin:bottom;animation:approval-rise .75s cubic-bezier(.2,.75,.25,1) both}
+.overview-page .approval-col:hover .approval-track i{filter:brightness(1.12)}
+.overview-page .approval-value{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.overview-page .approval-label{font-size:10px;color:#536b60}
+@keyframes approval-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+body.overview-page #budget-chart .radial-gauge{width:185px;max-width:100%}
+body.overview-page #budget-chart .radial-bg,body.overview-page #budget-chart .radial-arc{stroke-width:8}
+body.overview-page #budget-chart .radial-arc.radial-primary{stroke-width:11}
+body.overview-page #stage-chart .waffle{width:185px;max-width:100%;gap:3px}
+body.overview-page #stage-chart .waffle-key button{color:#31536b}
+body.overview-page .canon-plot .viz-bar-track{height:16px;background:#e6edf2}
+.overview-page #actions .proposal-sub small{color:#315f78}
+@media(prefers-reduced-motion:reduce){.overview-page .approval-track i{animation:none}}

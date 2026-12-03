@@ -1,0 +1,55 @@
+/* Navegación institucional: única para las ocho vistas, incluidos los módulos heredados. */
+:root { --nav32416-width: 220px; --nav32416-wine: #8f1733; --nav32416-ink: #173a56; }
+body:has(#nav32416) { font-family:var(--font-ui); }
+body:has(#nav32416) :is(.dashboard,.esc-layout) { grid-template-columns: var(--nav32416-width) minmax(0,1fr) !important; }
+body #nav32416 { box-sizing: border-box !important; background: #fff !important; border: 0 !important; border-right: 1px solid #e2e6eb !important; padding: 10px !important; width: var(--nav32416-width) !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 100% !important; position: relative !important; display: block !important; overflow: visible !important; }
+body #nav32416 .nav32416-inner { position: sticky; top: 10px; height: calc(100vh - 60px); min-height: 520px; display: flex; flex-direction: column; gap: 0; }
+body #nav32416 .sidebar__brand { box-sizing: border-box !important; display: flex !important; align-items: center !important; padding: 7px 8px 13px !important; min-height: 70px !important; height: 70px !important; margin: 0 0 10px !important; border-bottom: 1px solid #e8edf2 !important; }
+body #nav32416 .sidebar__logo { max-width: 175px !important; width: 100% !important; height: auto !important; object-fit: contain !important; }
+body #nav32416 .nav32416-wordmark { color: #173a56; font-size: 16px; font-weight: 700; line-height: 1.2; border-left: 4px solid #8f1733; padding-left: 10px; }
+body #nav32416 .menu { display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; width: 100% !important; min-width: 0 !important; max-width: none !important; gap: 4px !important; padding: 0 !important; margin: 0 !important; height: auto !important; }
+body #nav32416 .menu__item { box-sizing: border-box !important; display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 9px !important; padding: 9px 10px !important; width: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 40px !important; height: 40px !important; flex: 0 0 auto !important; color: #33475b !important; background: none !important; border: 0 !important; border-radius: 8px !important; box-shadow: none !important; text-decoration: none !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0 !important; line-height: 1.2 !important; transform: none !important; }
+body #nav32416 .menu__item svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; stroke: currentColor !important; fill: none !important; }
+body #nav32416 .menu__item span { display: inline !important; position: static !important; width: auto !important; height: auto !important; clip: auto !important; white-space: nowrap !important; overflow: visible !important; }
+body #nav32416 .menu__item:hover { background: #f2f5f8 !important; }
+body #nav32416 .menu__item[aria-current='page'] { background: linear-gradient(135deg,#8f1733,#6e1026) !important; color: #fff !important; box-shadow: 0 4px 10px #8f17332a !important; }
+body #nav32416 .sidebar__footer { display: block !important; margin-top: auto !important; padding: 12px 8px 5px !important; border-top: 1px solid #e8edf2 !important; }
+body #nav32416 .sidebar__footer small { display: block; color: #6c7887; font-size: 10px; font-weight: 600; text-transform: uppercase; margin-bottom: 5px; }
+body #nav32416 .sidebar__footer b { display: block; font-size: 12px; line-height: 1.35; color: #33475b; font-weight: 600; }
+@media (max-width: 1350px) {
+ body:has(#nav32416) :is(.dashboard,.esc-layout) { display: flex !important; flex-direction: column !important; }
+ body #nav32416 { position: sticky !important; top: 0 !important; z-index: 100 !important; width: 100% !important; min-height: 0 !important; height: auto !important; padding: 7px 9px !important; border-right: 0 !important; border-bottom: 1px solid #e2e6eb !important; overflow: auto hidden !important; }
+ body #nav32416 .nav32416-inner { position: static; display: block; height: auto; min-height: 0; }
+ body #nav32416 .sidebar__brand, body #nav32416 .sidebar__footer { display: none !important; }
+ body #nav32416 .menu { flex-direction: row !important; width: max-content !important; min-width: max-content !important; }
+ body #nav32416 .menu__item { width: auto !important; min-height: 38px !important; height: 38px !important; padding: 8px 11px !important; }
+ body:has(#nav32416) :is(.dashboard>main,.esc-layout>.esc-main) { width: 100% !important; min-width: 0 !important; }
+}
+@media print { body #nav32416 { display: none !important; } body:has(#nav32416) :is(.dashboard,.esc-layout) { display: block !important; } }
+
+/* Marco común: misma posición del menú y del lienzo en las ocho vistas. */
+body:has(#nav32416) :is(.page-accent,.esc-top-accent){height:52px!important;position:relative!important;inset:auto!important;background:linear-gradient(180deg,#9b1a37,#7e142e)!important;}
+body:has(#nav32416) .app-shell{width:100%!important;max-width:none!important;padding:0 10px 16px!important;margin:-18px 0 0!important;position:relative!important;}
+body:has(#nav32416) .esc-shell{position:relative!important;width:calc(100% - 20px)!important;max-width:none!important;margin:-18px 10px 16px!important;}
+body:has(#nav32416) :is(.dashboard-frame,.esc-shell){border:1px solid #e8edf2!important;border-radius:16px!important;overflow:clip!important;background:#f7f8fa!important;box-shadow:0 10px 24px #1018281a,0 2px 8px #1018280a!important;}
+body:has(#nav32416) :is(.dashboard,.esc-layout){min-height:calc(100vh - 60px)!important;min-width:0!important;gap:0!important;align-items:stretch!important;}
+body #nav32416{grid-column:1!important;grid-row:1!important;align-self:stretch!important;margin:0!important;}
+body #nav32416 .nav32416-inner{width:100%!important;max-width:none!important;overflow:visible!important;}
+body #nav32416 .menu__item{font-family:var(--font-ui)!important;}
+body #nav32416 .menu__item::before,body #nav32416 .menu__item::after{content:none!important;display:none!important;}
+body #nav32416 .sidebar__footer{position:static!important;}
+body:has(#nav32416) :is(.dashboard>main,.esc-layout>.esc-main){min-width:0!important;max-width:100%!important;}
+@media(min-width:1351px){body:has(#nav32416) :is(.dashboard,.esc-layout){display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;}body:has(#nav32416) :is(.dashboard>main,.esc-layout>.esc-main){grid-column:2!important;grid-row:1!important;}}
+@media(max-width:1350px){
+ html,body{max-width:100%;min-width:0;overflow-x:clip;}
+ body #nav32416{order:0!important;flex:0 0 auto!important;max-height:none!important;min-width:0!important;align-self:stretch!important;}
+ body #nav32416 .nav32416-inner{width:max-content!important;}
+ body:has(#nav32416) :is(.dashboard>main,.esc-layout>.esc-main){order:1!important;flex:1 1 auto!important;margin:0!important;}
+ .escenarios-page .v19-sticky-kpis{top:60px!important;}
+ .table-responsive,.table-wrap,.table-container,.esc-table-wrap{max-width:100%;overflow-x:auto;}
+}
+@media(max-width:900px){.escenarios-page .v17-workspace-layout,.escenarios-page .v17-map-layout{grid-template-columns:minmax(0,1fr)!important;}}
+@media(max-width:700px){body:has(#nav32416) .app-shell{padding:0 4px 8px!important;}body:has(#nav32416) .esc-shell{width:calc(100% - 8px)!important;margin:-18px 4px 8px!important;}body:has(#nav32416) :is(.dashboard-frame,.esc-shell){border-radius:10px!important;}body #nav32416{padding:6px 7px!important;}body #nav32416 .menu__item{font-size:11px!important;gap:6px!important;padding:8px 10px!important;}body:has(#nav32416) :is(.main,.esc-main){padding-left:9px!important;padding-right:9px!important;}.escenarios-page .v19-sticky-kpis{top:52px!important;}.escenarios-page .esc-base-summary{grid-template-columns:minmax(0,1fr)!important;}body :is(.table-responsive,.table-wrap,.table-container,.esc-table-wrap,.flow-track-wrap){overflow-x:auto;max-width:100%;}}
+
+/* Reservar el mismo espacio del scrollbar, independientemente del módulo. */
+html:has(#nav32416){scrollbar-gutter:stable;}

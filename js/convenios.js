@@ -322,13 +322,13 @@ function statusLabel(row) {
 
   if (status === "SUSCRITO") return "Convenio suscrito";
   if (status === "EN TRÁMITE") return "En trámite";
-  return "No presentado";
+  return "Sin Convenio";
 }
 
 function statusFilterLabel(status) {
   if (status === "SUSCRITO") return "convenio suscrito";
   if (status === "EN TRÁMITE") return "en trámite";
-  if (status === "NO PRESENTADO") return "no presentado";
+  if (status === "NO PRESENTADO") return "sin convenio";
   return "todos los estados";
 }
 
@@ -362,7 +362,7 @@ function flowStageForRow(row) {
     return {
       step: 1,
       label: "Solicitud del pliego",
-      detail: "No presentó trámite para convenio",
+      detail: "Sin convenio registrado",
       tone: "muted"
     };
   }
@@ -439,7 +439,7 @@ function stageInfo(row) {
   }
 
   if (state === "NO PRESENTADO") {
-    return { label: "No presentó trámite", progress: 0, flowStep: 1 };
+    return { label: "Sin Convenio", progress: 0, flowStep: 1 };
   }
 
   return {
@@ -785,6 +785,9 @@ function renderHeader(state) {
 }
 
 function renderDistribution(model) {
+  const pendingLegend = document.querySelector('[data-status-filter="EN TRÁMITE"]');
+  if (pendingLegend) pendingLegend.style.display = model.pending.length ? '' : 'none';
+
   animateNumber(
     document.getElementById("totalConvenios"),
     model.total
@@ -1148,7 +1151,7 @@ function buildTableRow(row, index) {
         </span>
         ${
           inconsistent
-            ? `<i class="ri-alert-line data-warning" title="El registro figura como NO PRESENTADO pero contiene número de convenio. Validar fuente."></i>`
+            ? `<i class="ri-alert-line data-warning" title="El registro figura como SIN CONVENIO pero contiene número de convenio. Validar fuente."></i>`
             : ""
         }
       </span>

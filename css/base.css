@@ -1,4 +1,5 @@
 :root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --vino: #8f1733;
   --vino-oscuro: #6e1026;
   --azul: #173a56;
@@ -29,14 +30,15 @@ body {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ui);
   background: var(--fondo);
   color: var(--texto);
 }
 
 button,
 select,
-input {
+input,
+textarea {
   font: inherit;
 }
 

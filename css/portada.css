@@ -502,7 +502,7 @@ svg.cover-map--inline #PE-LKT {
   bottom: 9%;
   margin: 0;
   color: #fff;
-  font-family: "Segoe Print", "Bradley Hand", cursive;
+  font-family: var(--font-ui);
   font-size: clamp(17px,2.25vw,38px);
   line-height: 1.03;
   font-style: italic;
