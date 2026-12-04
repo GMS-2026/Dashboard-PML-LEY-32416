@@ -65,6 +65,12 @@ window.G32416 = (() => {
         $('#territorio').innerHTML = Object.entries(territories).map(([v, [label]]) => `<option value="${v}">${esc(label)}</option>`).join('');
         $('#territorio').value = state.territorio;
         $('#buscar').value = state.buscar;
+        const search = $('#buscar');
+        const datalist = document.createElement('datalist');
+        datalist.id = 'g32416-cui-suggestions';
+        search.setAttribute('list', datalist.id);
+        search.setAttribute('autocomplete', 'off');
+        search.after(datalist);
         for (const k of ['territorio', 'departamento', 'provincia', 'distrito'])
             $('#' + k).addEventListener('change', e => { state[k] = e.target.value; const ks = ['territorio', 'departamento', 'provincia', 'distrito']; for (const next of ks.slice(ks.indexOf(k) + 1))
                 state[next] = ''; apply(); });
@@ -79,7 +85,17 @@ window.G32416 = (() => {
     function optionList(id, rs, k) { const el = $('#' + id), vals = [...new Set(rs.map(r => r[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')); el.innerHTML = '<option value="">Todos</option>' + vals.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(''); const found = vals.find(v => norm(v) === norm(state[id])); state[id] = found || ''; el.value = state[id]; }
     function query(extra = {}) { const p = new URLSearchParams(); Object.entries({ ...state, ...extra }).forEach(([k, v]) => { if (v !== '' && v != null)
         p.set(k, v); }); return p.toString(); }
-    function apply() { const rr = rows.filter(r => inTerr(r, state.territorio)); optionList('departamento', rr, 'REGION'); optionList('provincia', rr.filter(r => !state.departamento || r.REGION === state.departamento), 'provincia'); optionList('distrito', rr.filter(r => (!state.departamento || r.REGION === state.departamento) && (!state.provincia || r.provincia === state.provincia)), 'distrito'); selected = rr.filter(r => match(r, state)); try {
+    function apply() { const rr = rows.filter(r => inTerr(r, state.territorio)); optionList('departamento', rr, 'REGION'); optionList('provincia', rr.filter(r => !state.departamento || r.REGION === state.departamento), 'provincia'); optionList('distrito', rr.filter(r => (!state.departamento || r.REGION === state.departamento) && (!state.provincia || r.provincia === state.provincia)), 'distrito'); selected = rr.filter(r => match(r, state));
+        const suggestions = $('#g32416-cui-suggestions');
+        if (suggestions) {
+            const key = JSON.stringify([state.territorio,state.departamento,state.provincia,state.distrito]);
+            if (suggestions.dataset.scope !== key) {
+                const eligible = rr.filter(r => match(r, {...state,buscar:''}));
+                suggestions.innerHTML = eligible.map(r => '<option value="' + esc(r.cui) + '" label="' + esc(r.pliego) + '"></option>').join('');
+                suggestions.dataset.scope = key;
+            }
+        }
+        try {
         localStorage.setItem('dashboard_filter_state', JSON.stringify(state));
         localStorage.setItem('territorio_dashboard', state.territorio);
         const old = new URLSearchParams(location.search);

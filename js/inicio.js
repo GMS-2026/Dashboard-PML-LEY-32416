@@ -27,7 +27,30 @@
         const other = $('.canon-remainder',root);
         if(other) other.onclick=()=>G.portfolio(G.uniq(rest.flatMap(x=>x.rows)),'Otros pliegos · canon referencial');
     }
+    function renderAssociation(rs) {
+        const root = $('#association-detail');
+        const label = {ALCALDESAS:'Asociación de Alcaldesas', REMURPE:'REMURPE'}[G.state.territorio];
+        root.hidden = !label;
+        if (!label) { root.replaceChildren(); return; }
+        const assignments = new Map();
+        for (const a of G.selectedAssignments.filter(a=>a.en_ley_32416)) {
+            if (!assignments.has(String(a.cui))) assignments.set(String(a.cui),[]);
+            assignments.get(String(a.cui)).push(a);
+        }
+        const records = [...rs].sort((a,b)=>String(a.pliego||'').localeCompare(String(b.pliego||''),'es') || String(a.cui).localeCompare(String(b.cui))).map(r=>{
+            const a = assignments.get(String(r.cui)) || [];
+            const norms = [...new Set([r.dispositivo_legal_2026,...a.map(x=>x.dispositivo_legal)].filter(Boolean))];
+            return {row:r,CUI:String(r.cui),Pliego:r.pliego||'',Departamento:r.REGION||'', 'Estado situacional':r.estado_situacional||'', 'Norma de financiamiento':norms.join(' / '), 'Nuevo monto aprobado':a.length?G.sum(a,'monto_aprobado'):null, 'Déficit vigente':n(r.deficit)};
+        });
+        const funded = records.filter(r=>r['Norma de financiamiento']).length;
+        root.innerHTML = '<div class="panel-head"><h3>'+esc(label)+' · Relación nominal</h3><span class="association-count">'+fmt(records.length)+' CUI · '+fmt(funded)+' con norma · '+fmt(records.length-funded)+' sin norma registrada</span><button type="button" class="btn association-export">Exportar CSV</button></div>'
+        + '<div class="table-wrap"><table class="table"><thead><tr><th>CUI</th><th>Pliego</th><th>Departamento</th><th>Estado situacional</th><th>Norma de financiamiento</th><th>Nuevo monto aprobado</th><th>Déficit vigente</th></tr></thead><tbody>'
+        + (records.length?records.map((r,i)=>'<tr><td><button class="link association-cui" type="button" data-row="'+i+'">'+esc(r.CUI)+'</button></td><td>'+esc(r.Pliego)+'</td><td>'+esc(r.Departamento)+'</td><td>'+esc(r['Estado situacional'])+'</td><td>'+esc(r['Norma de financiamiento']||'Sin norma registrada')+'</td><td class="association-amount">'+(r['Nuevo monto aprobado']==null?'—':money(r['Nuevo monto aprobado']))+'</td><td class="association-amount">'+money(r['Déficit vigente'])+'</td></tr>').join(''):'<tr><td colspan="7">Sin inversiones en la selección</td></tr>')+'</tbody></table></div>';
+        root.querySelector('.association-export').onclick=()=>G.csv('detalle_'+G.state.territorio.toLowerCase()+'.csv',records.map(({row,...r})=>r));
+        root.querySelectorAll('.association-cui').forEach(b=>b.onclick=()=>G.portfolio([records[+b.dataset.row].row], 'CUI '+records[+b.dataset.row].CUI));
+    }
     function render(rs) {
+        renderAssociation(rs);
         const s = summary(rs), need = rs.filter(G.gap), covered = rs.filter(r => !G.gap(r));
         $('#main-kpis').innerHTML = [kpi('Inversiones IOARR', s.count, '', 'layers', 'wine'), kpi('Puentes físicos', s.bridges, '', 'bridge', 'blue'), kpi('Recursos completos', covered.length, '', 'check', 'green'), kpi('Requieren recursos', need.length, '', 'wallet', 'wine'), kpi('Déficit estimado', s.deficit, '', 'coins', 'wine', mm)].join('');
         animateAll($('#main-kpis'));

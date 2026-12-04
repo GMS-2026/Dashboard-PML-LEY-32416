@@ -19,6 +19,14 @@
       <nav class="menu" aria-label="Navegación principal">${items.map(([page,label,path]) => `<a class="menu__item${page === current ? ' active menu__item--active' : ''}" href="${page}" data-nav-page="${page}" data-preserve-territory title="${label}"${page === current ? ' aria-current="page"' : ''}>${icon(path)}<span>${label}</span></a>`).join('')}</nav>
       <div class="sidebar__footer"><small class="sidebar__footer-label">Unidad responsable</small><b class="sidebar__footer-title">Gerencia de Monitoreo y Seguimiento</b></div>
     </div>`;
+    const top = document.querySelector('.page-accent, .esc-top-accent');
+    if (top) {
+        const back = document.createElement('a');
+        back.className = 'nav32416-return';
+        back.href = 'https://gms-2026.github.io/Dashboard-PML-Historico/gestion.html';
+        back.innerHTML = icon('M19 12H5m6-6-6 6 6 6') + '<span>Volver a Gestión</span>';
+        top.append(back);
+    }
     const logo = sidebar.querySelector('#logo');
     const fallback = sidebar.querySelector('#wordmark');
     const displayLogo = () => { logo.style.display = 'block'; fallback.style.display = 'none'; };

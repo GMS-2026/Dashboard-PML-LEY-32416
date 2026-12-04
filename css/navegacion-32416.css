@@ -53,3 +53,6 @@ body:has(#nav32416) :is(.dashboard>main,.esc-layout>.esc-main){min-width:0!impor
 
 /* Reservar el mismo espacio del scrollbar, independientemente del módulo. */
 html:has(#nav32416){scrollbar-gutter:stable;}
+
+/* Retorno al selector de gestión, sin propagar filtros locales. */
+.nav32416-return{position:absolute;top:4px;right:16px;z-index:110;display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border:1px solid #ffffff70;border-radius:7px;color:#fff!important;background:#ffffff18;text-decoration:none!important;font-size:11px;font-weight:650;line-height:17px;white-space:nowrap}.nav32416-return svg{width:16px;height:16px}.nav32416-return:hover,.nav32416-return:focus-visible{background:#ffffff38;outline:2px solid white;outline-offset:1px}@media print{.nav32416-return{display:none!important}}
